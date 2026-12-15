@@ -1,4 +1,1 @@
-
-
-
-from .documents import *
+# Application package
