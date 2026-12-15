@@ -113,7 +113,9 @@ def extract(
     document_id=None,
     *,
     page_transform=None,
-    use_layout=False
+    use_layout=False,
+    psm=6,
+    dpi=180
 ):
 
     path = Path(path)
@@ -130,7 +132,7 @@ def extract(
 
     # Process each document page once
     for page, image in enumerate(
-        render_pages(path),
+        render_pages(path, dpi=dpi),
         1
     ):
 
@@ -140,7 +142,7 @@ def extract(
             image = page_transform(image)
 
         # Perform OCR
-        tokens = read_tokens(image, page)
+        tokens = read_tokens(image, page,psm = psm)
 
         if not tokens:
 
@@ -359,7 +361,7 @@ def extract(
     # Transformed image coordinates may not
     # correspond to the original image.
 
-    if page_transform is not None:
+    if page_transform is not None or dpi!=180:
 
         for field in provenance:
 

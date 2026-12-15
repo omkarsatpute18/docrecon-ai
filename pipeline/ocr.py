@@ -50,14 +50,20 @@ def configure_tesseract():
 
 
 # Extract OCR words and their coordinates
-def read_tokens(image, page):
+def read_tokens(image, page, psm=6):
+
+    if psm not in (3, 6, 11):
+
+        raise ValueError(
+            "Unsupported page segmentation mode"
+        )
 
     configure_tesseract()
 
     data = pytesseract.image_to_data(
         image,
         lang="eng",
-        config="--psm 6",
+        config=f"--psm {psm}",
         output_type=Output.DICT,
         timeout=60
     )
