@@ -11,6 +11,10 @@ from app.schemas.documents import (
     ExtractedField,
     PageEvidence
 )
+from pipeline.layout import (
+    detect_columns,
+    parse_layout_item
+)
 
 from pipeline.rendering import render_pages
 from pipeline.ocr import read_tokens, rows
@@ -106,7 +110,8 @@ def extract(
     path,
     document_id=None,
     *,
-    page_transform=None
+    page_transform=None,
+    use_layout=False
 ):
 
     path = Path(path)
@@ -153,7 +158,16 @@ def extract(
         )
 
         # Reconstruct document rows
-        for group in rows(tokens):
+                # Reconstruct document rows
+        groups = rows(tokens)
+
+        columns = (
+            detect_columns(groups)
+            if use_layout
+            else None
+        )
+
+        for group in groups:
 
             text = " ".join(
                 t.text for t in group
@@ -199,7 +213,95 @@ def extract(
                         )
 
             # Extract individual product rows
+                        # Extract individual product rows
             match = ITEM.fullmatch(text)
+
+            is_item = bool(
+
+                re.match(
+                    r"^SKU[- ]?\d",
+                    text,
+                    re.I
+                )
+            )
+
+            if match or is_item:
+
+                try:
+
+                    # Spatial extraction when
+                    # table columns are available
+                    if columns is not None:
+
+                        item = parse_layout_item(
+
+                            group,
+
+                            columns,
+
+                            page
+                        )
+
+                    # Original regex baseline
+                    elif match:
+
+                        item = LineItem(
+
+                            sku=match[1],
+
+                            description=match[2],
+
+                            quantity=match[3],
+
+                            unit_price=match[4],
+
+                            discount=match[5],
+
+                            tax_rate=match[6],
+
+                            line_total=match[7],
+
+                            page=page
+                        )
+
+                    else:
+
+                        item = None
+
+                    # Record uncertain rows
+                    if item is None:
+
+                        warnings.append(
+
+                            f"unparsed_item:page_{page}"
+                        )
+
+                        continue
+
+                    # Preserve source evidence
+                    provenance.append(
+
+                        evidence(
+
+                            doc_id,
+
+                            f"line_items.{len(items)}",
+
+                            group,
+
+                            text
+                        )
+                    )
+
+                    items.append(item)
+
+                except ValidationError:
+
+                    warnings.append(
+
+                        f"invalid_item:page_{page}"
+                    )
+
 
             if match:
 
