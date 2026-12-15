@@ -1,0 +1,13 @@
+document_id,quality,mode,correct_fields,total_fields,matched_items,predicted_items,expected_items,confidence,status,seconds
+inv-0003,blur,raw,11,11,9,9,9,93.66494845360825,extracted,5.062
+inv-0003,blur,enhanced,11,11,9,9,9,93.85786802030456,extracted,6.984
+inv-0001,clean,raw,11,11,5,5,5,93.4186046511628,extracted,3.25
+inv-0001,clean,enhanced,11,11,5,5,5,93.26744186046511,extracted,3.49
+inv-0005,low_contrast,raw,11,11,8,8,9,92.84615384615384,needs_review,3.692
+inv-0005,low_contrast,enhanced,11,11,4,4,9,90.73717948717949,needs_review,6.309
+inv-0008,noise,raw,11,11,6,6,7,92.12359550561797,needs_review,6.059
+inv-0008,noise,enhanced,11,11,5,6,7,91.52808988764045,needs_review,8.593
+inv-0002,rotation,raw,11,11,0,0,9,93.28205128205128,needs_review,2.895
+inv-0002,rotation,enhanced,11,11,7,8,9,93.3225806451613,needs_review,4.526
+inv-0004,shadow,raw,11,11,8,8,8,95.01834862385321,extracted,1.699
+inv-0004,shadow,enhanced,11,11,8,8,8,94.03636363636363,extracted,2.908
