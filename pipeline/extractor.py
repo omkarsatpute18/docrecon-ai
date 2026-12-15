@@ -102,7 +102,12 @@ def evidence(doc_id, field, tokens, text):
 
 
 # Main document extraction workflow
-def extract(path, document_id=None):
+def extract(
+    path,
+    document_id=None,
+    *,
+    page_transform=None
+):
 
     path = Path(path)
 
@@ -121,6 +126,11 @@ def extract(path, document_id=None):
         render_pages(path),
         1
     ):
+
+        # Apply optional image preprocessing
+        if page_transform is not None:
+
+            image = page_transform(image)
 
         tokens = read_tokens(image, page)
 
@@ -285,6 +295,17 @@ def extract(path, document_id=None):
             warnings.append(
                 f"invalid:{key}"
             )
+
+    # Create structured document
+        # Preserve page-level evidence when image
+    # coordinates may have changed during preprocessing
+    if page_transform is not None:
+
+        for field in provenance:
+
+            for source in field.evidence:
+
+                source.bbox = None
 
     # Create structured document
     doc = model(

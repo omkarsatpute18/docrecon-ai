@@ -1,0 +1,62 @@
+[
+  {
+    "page": 1,
+    "mode": "raw",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 251.284259390718,
+    "contrast": 26.798925879793718,
+    "blur_score": 716.2104158923156,
+    "skew_angle": -2.438837079177766
+  },
+  {
+    "page": 1,
+    "mode": "enhanced",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 251.28058589593678,
+    "contrast": 24.000995701019715,
+    "blur_score": 332.10974605539593,
+    "skew_angle": 0.0
+  },
+  {
+    "page": 1,
+    "mode": "binary",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 249.98850796577912,
+    "contrast": 35.395132664213335,
+    "blur_score": 2682.909204315415,
+    "skew_angle": 0.0
+  },
+  {
+    "page": 2,
+    "mode": "raw",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 250.9442722482688,
+    "contrast": 28.135521050955454,
+    "blur_score": 736.475488180146,
+    "skew_angle": -2.4990720745138475
+  },
+  {
+    "page": 2,
+    "mode": "enhanced",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 250.89849266752702,
+    "contrast": 25.688683037895846,
+    "blur_score": 373.7555731739805,
+    "skew_angle": 0.0
+  },
+  {
+    "page": 2,
+    "mode": "binary",
+    "width": 1489,
+    "height": 2105,
+    "brightness": 249.78926538080523,
+    "contrast": 36.07749399033959,
+    "blur_score": 2781.328044615382,
+    "skew_angle": 0.0
+  }
+]
