@@ -1,0 +1,7 @@
+tesseract --versionpydantic==2.13.5
+PyMuPDF==1.26.7
+reportlab==4.4.9
+Pillow==12.3.0
+pytesseract==0.3.13
+numpy==2.3.5
+pytest==9.0.2

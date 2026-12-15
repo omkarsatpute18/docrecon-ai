@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+
+# Generated datasets
+data/synthetic/
+data/ground_truth/
+data/splits/
+data/manifest.json
+
+# Generated reports
+reports/*.json
+
+# IDE configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
