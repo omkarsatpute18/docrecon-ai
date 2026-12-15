@@ -1,11 +1,9 @@
 from decimal import Decimal
-
 from time import perf_counter
 
 from PIL import Image
 
 from pipeline.extractor import extract
-
 from pipeline.rendering import render_pages
 
 from pipeline.quality import (
@@ -18,10 +16,17 @@ from pipeline.preprocessing import (
     preprocess
 )
 
+from pipeline.orientation import (
+    detect_orientation,
+    rotate_page
+)
 
-# Extraction-related problems
+
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
 STRUCTURAL = (
-
     "missing:",
     "invalid:",
     "invalid_item:",
@@ -31,10 +36,7 @@ STRUCTURAL = (
     "ambiguous_document_type"
 )
 
-
-# Numeric fields requiring normalization
 NUMERIC = {
-
     "quantity",
     "unit_price",
     "discount",
@@ -46,76 +48,66 @@ NUMERIC = {
 }
 
 
-# Count structural extraction problems
+# ==========================================
+# COUNT STRUCTURAL EXTRACTION ISSUES
+# ==========================================
+
 def structural_count(result):
 
     return sum(
-
         issue.startswith(STRUCTURAL)
-
         for issue in result["issues"]
     )
 
 
-# Normalize extracted values
+# ==========================================
+# NORMALIZE EXTRACTED VALUES
+# ==========================================
+
 def normalize(key, value):
 
     if key in NUMERIC:
-
-        return Decimal(
-            str(value)
-        )
+        return Decimal(str(value))
 
     return " ".join(
-
         str(value).casefold().split()
     )
 
 
-# Create comparable field representations
+# ==========================================
+# CREATE COMPARABLE FIELD REPRESENTATIONS
+# ==========================================
+
 def field_map(document):
 
     if not document:
-
         return {}
 
     fields = {
-
-        ("header", key): normalize(
-            key,
-            value
-        )
-
+        ("header", key): normalize(key, value)
         for key, value in document.items()
-
         if key not in {
-
             "document_id",
             "line_items",
             "provenance"
         }
-
         and value is not None
     }
 
     seen = set()
 
-    # Align items using page number and SKU
     for item in document["line_items"]:
 
         identity = (
-
             item.get("page"),
-
             normalize(
                 "sku",
                 item.get("sku") or ""
             )
         )
 
-        # Reject ambiguous item alignment
+        # Detect ambiguous item alignment
         if not identity[1] or identity in seen:
-
             return None
 
         seen.add(identity)
@@ -125,29 +117,22 @@ def field_map(document):
             if value is not None:
 
                 fields[
-
                     ("item", *identity, key)
-
-                ] = normalize(
-                    key,
-                    value
-                )
+                ] = normalize(key, value)
 
     return fields
 
 
-# Select a candidate without ground truth
+# ==========================================
+# SELECT THE BETTER OCR CANDIDATE
+# ==========================================
+
 def choose_candidate(raw, retry):
 
-    a = field_map(
-        raw["document"]
-    )
+    a = field_map(raw["document"])
+    b = field_map(retry["document"])
 
-    b = field_map(
-        retry["document"]
-    )
-
-    # Ambiguous SKU alignment
+    # Reject ambiguous SKU alignment
     if a is None or b is None:
 
         return (
@@ -155,11 +140,9 @@ def choose_candidate(raw, retry):
             "ambiguous_item_alignment"
         )
 
-    # Detect disagreement in shared fields
+    # Detect disagreement between candidates
     if any(
-
         a[key] != b[key]
-
         for key in a.keys() & b.keys()
     ):
 
@@ -170,9 +153,7 @@ def choose_candidate(raw, retry):
 
     # Preserve conflicting source information
     if any(
-
         issue.startswith("conflicting:")
-
         for issue in raw["issues"]
     ):
 
@@ -181,20 +162,16 @@ def choose_candidate(raw, retry):
             "ocr_candidates_disagree"
         )
 
-    # Prefer additional information only when
-    # existing information is preserved
+    # Prefer recovered information only when
+    # existing extracted values are preserved
     if (
-
         a.keys() <= b.keys()
-
         and structural_count(retry)
         <= structural_count(raw)
     ):
 
         if (
-
             a.keys() < b.keys()
-
             or structural_count(retry)
             < structural_count(raw)
         ):
@@ -204,7 +181,10 @@ def choose_candidate(raw, retry):
     return "raw", None
 
 
-# Complete adaptive extraction workflow
+# ==========================================
+# COMPLETE ADAPTIVE OCR WORKFLOW
+# ==========================================
+
 def extract_adaptive(
     path,
     document_id=None
@@ -212,137 +192,201 @@ def extract_adaptive(
 
     start = perf_counter()
 
-    # Collect image quality measurements
-    quality = [
+    # --------------------------------------
+    # STEP 1: IMAGE QUALITY ASSESSMENT
+    # --------------------------------------
 
+    quality = [
         {
             "page": i,
-
             **assess_quality(image)
         }
-
         for i, image in enumerate(
-
             render_pages(path),
-
             1
         )
     ]
 
-    # First attempt: original image + layout
+    # --------------------------------------
+    # STEP 2: RAW OCR EXTRACTION
+    # --------------------------------------
+
     raw = extract(
-
         path,
-
         document_id,
-
         use_layout=True
     )
 
     selected = raw
 
     mode = "raw"
-
     reason = "raw_extraction_sufficient"
 
     retry = None
-
     conflict = None
+    attempted_mode = None
 
-    # Detect significant small-angle skew
+    orientation_report = []
+    corrections = {}
+
+    retry_psm = 6
+
+    # --------------------------------------
+    # STEP 3: DETECT SMALL-ANGLE ROTATION
+    # --------------------------------------
+
     skewed = any(
-
         q["skew_angle"] is not None
-
         and abs(q["skew_angle"]) >= 0.75
-
         for q in quality
     )
 
-    # Retry only when necessary
+    document = raw["document"]
+
+    # --------------------------------------
+    # STEP 4: CHECK MAJOR ORIENTATION ERRORS
+    # --------------------------------------
+
+    check_orientation = (
+        structural_count(raw) > 0
+        and (
+            document is None
+            or (
+                not document["line_items"]
+                and not skewed
+            )
+        )
+    )
+
+    if check_orientation:
+
+        for page, image in enumerate(
+            render_pages(path),
+            1
+        ):
+
+            orientation = detect_orientation(
+                image
+            )
+
+            orientation_report.append({
+                "page": page,
+                **orientation
+            })
+
+            if orientation["correction"]:
+
+                corrections[page] = (
+                    orientation["correction"]
+                )
+
+    # --------------------------------------
+    # STEP 5: SELECT RECOVERY STRATEGY
+    # --------------------------------------
+
     if raw["issues"] and (
-
-        skewed
-
+        corrections
+        or skewed
         or structural_count(raw)
     ):
 
-        mode_attempted = (
+        # Strategy 1: Orientation correction
+        if corrections:
 
-            "deskew"
+            attempted_mode = "orientation"
+            reason = "orientation_detected"
 
-            if skewed
+            page_numbers = iter(
+                range(1, len(quality) + 1)
+            )
 
-            else "enhanced"
-        )
+            def transform(image):
 
-        reason = (
+                page = next(page_numbers)
 
-            "skew_detected"
+                return rotate_page(
+                    image,
+                    corrections.get(page, 0)
+                )
 
-            if skewed
+        # Strategy 2: Small-angle deskew
+        elif skewed:
 
-            else "structural_extraction_issues"
-        )
+            attempted_mode = "deskew"
+            reason = "skew_detected"
 
-        # Select targeted transformation
-        def transform(image):
+            def transform(image):
 
-            if mode_attempted == "enhanced":
+                gray = grayscale(image)
+
+                return Image.fromarray(
+                    deskew(gray)
+                ).convert("RGB")
+
+        # Strategy 3: Sparse text segmentation
+        elif any(
+            issue.startswith("empty_ocr:")
+            for issue in raw["issues"]
+        ):
+
+            attempted_mode = "sparse"
+            reason = "empty_ocr_detected"
+
+            retry_psm = 11
+            transform = None
+
+        # Strategy 4: General image enhancement
+        else:
+
+            attempted_mode = "enhanced"
+            reason = "structural_extraction_issues"
+
+            def transform(image):
 
                 return preprocess(
                     image,
                     "enhanced"
                 )
 
-            gray = grayscale(image)
+        # ----------------------------------
+        # STEP 6: PERFORM OCR RETRY
+        # ----------------------------------
 
-            return Image.fromarray(
-
-                deskew(gray)
-
-            ).convert("RGB")
-
-        # Second extraction attempt
         retry = extract(
-
             path,
-
             document_id,
-
             page_transform=transform,
-
-            use_layout=True
+            use_layout=True,
+            psm=retry_psm
         )
 
-        # Compare extraction attempts
+        # Compare original and retry results
         choice, conflict = choose_candidate(
-
             raw,
-
             retry
         )
 
         if choice == "retry":
 
             selected = retry
+            mode = attempted_mode
 
-            mode = mode_attempted
-
-    # Preserve apparent financial discrepancies
+    # Preserve genuine financial discrepancies
     elif raw["issues"]:
 
         reason = "financial_issues_preserved"
 
+    # --------------------------------------
+    # STEP 7: PREPARE FINAL RESULT
+    # --------------------------------------
+
     result = dict(selected)
 
-    # Escalate conflicting results
+    # Escalate conflicting extraction results
     if conflict:
 
         result["issues"] = [
-
             *selected["issues"],
-
             conflict
         ]
 
@@ -352,10 +396,15 @@ def extract_adaptive(
             retry["document"]
         )
 
-    # Record processing decisions
+    # --------------------------------------
+    # STEP 8: RECORD PROCESSING METADATA
+    # --------------------------------------
+
     result["local_ocr"] = {
 
         "selected_mode": mode,
+
+        "attempted_mode": attempted_mode,
 
         "reason": reason,
 
@@ -363,23 +412,26 @@ def extract_adaptive(
             retry is not None
         ),
 
+        "retry_psm": (
+            retry_psm
+            if retry is not None
+            else None
+        ),
+
         "raw_issues": raw["issues"],
 
         "retry_issues": (
-
             retry["issues"]
-
             if retry is not None
-
             else None
         ),
 
         "page_quality": quality,
 
+        "orientation": orientation_report,
+
         "seconds": round(
-
             perf_counter() - start,
-
             3
         )
     }
