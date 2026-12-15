@@ -11,12 +11,9 @@ from app.schemas.documents import (
     ExtractedField,
     PageEvidence
 )
-from pipeline.layout import (
-    detect_columns,
-    parse_layout_item
-)
 
 from pipeline.rendering import render_pages
+
 from pipeline.ocr import read_tokens, rows
 
 from pipeline.classifier import (
@@ -24,12 +21,19 @@ from pipeline.classifier import (
     classify
 )
 
+from pipeline.layout import (
+    detect_columns,
+    parse_layout_item
+)
+
 from pipeline.validator import issues
 
 
-# Map printed document labels to schema fields
-LABELS = {
+# ------------------------------------------
+# FIELD MAPPING
+# ------------------------------------------
 
+LABELS = {
     "invoice number": "invoice_number",
     "po number": "po_number",
     "vendor": "vendor",
@@ -43,32 +47,30 @@ LABELS = {
 }
 
 
-# Numeric value pattern
+# ------------------------------------------
+# REGULAR EXPRESSIONS
+# ------------------------------------------
+
 NUM = r"\d+(?:\.\d+)?"
 
-
-# Pattern for extracting product rows
 ITEM = re.compile(
-
     rf"^(SKU-\d+)\s+(.+?)\s+"
     rf"({NUM})\s+({NUM})\s+"
     rf"({NUM})\s+({NUM})\s+"
     rf"({NUM})$",
-
     re.I
 )
 
 
-# Generate source evidence from OCR tokens
+# ------------------------------------------
+# SOURCE EVIDENCE
+# ------------------------------------------
+
 def evidence(doc_id, field, tokens, text):
 
-    x = min(
-        t.bbox[0] for t in tokens
-    )
+    x = min(t.bbox[0] for t in tokens)
 
-    y = min(
-        t.bbox[1] for t in tokens
-    )
+    y = min(t.bbox[1] for t in tokens)
 
     right = max(
         t.bbox[0] + t.bbox[2]
@@ -81,13 +83,10 @@ def evidence(doc_id, field, tokens, text):
     )
 
     return ExtractedField(
-
         field_path=field,
 
         evidence=[
-
             PageEvidence(
-
                 document_id=doc_id,
                 page=tokens[0].page,
 
@@ -105,7 +104,10 @@ def evidence(doc_id, field, tokens, text):
     )
 
 
-# Main document extraction workflow
+# ------------------------------------------
+# MAIN EXTRACTION PIPELINE
+# ------------------------------------------
+
 def extract(
     path,
     document_id=None,
@@ -126,17 +128,18 @@ def extract(
 
     kinds = set()
 
-    # Process every document page
+    # Process each document page once
     for page, image in enumerate(
         render_pages(path),
         1
     ):
 
-        # Apply optional image preprocessing
+        # Optional preprocessing
         if page_transform is not None:
 
             image = page_transform(image)
 
+        # Perform OCR
         tokens = read_tokens(image, page)
 
         if not tokens:
@@ -149,6 +152,7 @@ def extract(
             t.confidence for t in tokens
         )
 
+        # Identify document type
         kinds.update(
             title_candidates(
                 image,
@@ -157,23 +161,27 @@ def extract(
             )
         )
 
-        # Reconstruct document rows
-                # Reconstruct document rows
+        # Reconstruct horizontal rows
         groups = rows(tokens)
 
+        # Detect spatial table columns
         columns = (
             detect_columns(groups)
             if use_layout
             else None
         )
 
+        # Process each reconstructed row once
         for group in groups:
 
             text = " ".join(
                 t.text for t in group
             )
 
-            # Extract key-value document fields
+            # --------------------------------
+            # HEADER FIELD EXTRACTION
+            # --------------------------------
+
             match = re.match(
                 r"^([A-Za-z ]+):\s*(.+)$",
                 text
@@ -189,7 +197,7 @@ def extract(
 
                     value = match[2].strip()
 
-                    # Detect conflicting repeated fields
+                    # Detect conflicting fields
                     if (
                         key in values
                         and values[key] != value
@@ -212,12 +220,13 @@ def extract(
                             )
                         )
 
-            # Extract individual product rows
-                        # Extract individual product rows
+            # --------------------------------
+            # LINE ITEM EXTRACTION
+            # --------------------------------
+
             match = ITEM.fullmatch(text)
 
             is_item = bool(
-
                 re.match(
                     r"^SKU[- ]?\d",
                     text,
@@ -225,90 +234,27 @@ def extract(
                 )
             )
 
-            if match or is_item:
+            # Ignore non-product rows
+            if not (match or is_item):
+                continue
 
-                try:
+            try:
 
-                    # Spatial extraction when
-                    # table columns are available
-                    if columns is not None:
+                item = None
 
-                        item = parse_layout_item(
+                # Method 1: Spatial extraction
+                if columns is not None:
 
-                            group,
-
-                            columns,
-
-                            page
-                        )
-
-                    # Original regex baseline
-                    elif match:
-
-                        item = LineItem(
-
-                            sku=match[1],
-
-                            description=match[2],
-
-                            quantity=match[3],
-
-                            unit_price=match[4],
-
-                            discount=match[5],
-
-                            tax_rate=match[6],
-
-                            line_total=match[7],
-
-                            page=page
-                        )
-
-                    else:
-
-                        item = None
-
-                    # Record uncertain rows
-                    if item is None:
-
-                        warnings.append(
-
-                            f"unparsed_item:page_{page}"
-                        )
-
-                        continue
-
-                    # Preserve source evidence
-                    provenance.append(
-
-                        evidence(
-
-                            doc_id,
-
-                            f"line_items.{len(items)}",
-
-                            group,
-
-                            text
-                        )
+                    item = parse_layout_item(
+                        group,
+                        columns,
+                        page
                     )
 
-                    items.append(item)
-
-                except ValidationError:
-
-                    warnings.append(
-
-                        f"invalid_item:page_{page}"
-                    )
-
-
-            if match:
-
-                try:
+                # Method 2: Regex extraction
+                elif match:
 
                     item = LineItem(
-
                         sku=match[1],
                         description=match[2],
                         quantity=match[3],
@@ -316,50 +262,56 @@ def extract(
                         discount=match[5],
                         tax_rate=match[6],
                         line_total=match[7],
-
                         page=page
                     )
 
-                    provenance.append(
-                        evidence(
-                            doc_id,
-                            f"line_items.{len(items)}",
-                            group,
-                            text
-                        )
-                    )
-
-                    items.append(item)
-
-                except ValidationError:
+                # Handle incomplete extraction
+                if item is None:
 
                     warnings.append(
-                        f"invalid_item:page_{page}"
+                        f"unparsed_item:page_{page}"
                     )
 
-            elif re.match(
-                r"^SKU[- ]?\d",
-                text,
-                re.I
-            ):
+                    continue
 
-                warnings.append(
-                    f"unparsed_item:page_{page}"
+                # Record source evidence
+                provenance.append(
+                    evidence(
+                        doc_id,
+                        f"line_items.{len(items)}",
+                        group,
+                        text
+                    )
                 )
 
-    # Calculate average OCR token confidence
+                # Append each extracted row ONCE
+                items.append(item)
+
+            except ValidationError:
+
+                warnings.append(
+                    f"invalid_item:page_{page}"
+                )
+
+    # ------------------------------------------
+    # OCR CONFIDENCE
+    # ------------------------------------------
+
     mean_confidence = (
         sum(scores) / len(scores)
-        if scores else None
+        if scores
+        else None
     )
 
-    # Determine the document type
+    # ------------------------------------------
+    # DOCUMENT CLASSIFICATION
+    # ------------------------------------------
+
     kind = classify(kinds, values)
 
     if kind is None:
 
         return {
-
             "document": None,
 
             "issues": warnings + [
@@ -371,16 +323,18 @@ def extract(
             "status": "needs_review"
         }
 
-    # Select appropriate document schema
     model = (
         Invoice
         if kind == "invoice"
         else PurchaseOrder
     )
 
+    # ------------------------------------------
+    # FIELD VALIDATION
+    # ------------------------------------------
+
     clean = {}
 
-    # Validate individual extracted fields
     for key, value in values.items():
 
         try:
@@ -398,9 +352,13 @@ def extract(
                 f"invalid:{key}"
             )
 
-    # Create structured document
-        # Preserve page-level evidence when image
-    # coordinates may have changed during preprocessing
+    # ------------------------------------------
+    # EVIDENCE COORDINATE SAFETY
+    # ------------------------------------------
+
+    # Transformed image coordinates may not
+    # correspond to the original image.
+
     if page_transform is not None:
 
         for field in provenance:
@@ -409,21 +367,25 @@ def extract(
 
                 source.bbox = None
 
-    # Create structured document
-    doc = model(
+    # ------------------------------------------
+    # CREATE STRUCTURED DOCUMENT
+    # ------------------------------------------
 
+    doc = model(
         document_id=doc_id,
         line_items=items,
         provenance=provenance,
-
         **clean
     )
 
-    # Perform deterministic financial validation
+    # Perform financial validation
     problems = warnings + issues(doc)
 
-    return {
+    # ------------------------------------------
+    # RETURN FINAL RESULT
+    # ------------------------------------------
 
+    return {
         "document": doc.model_dump(
             mode="json"
         ),

@@ -235,3 +235,21 @@ def test_clean_ocr(name):
 
         for row in truth["line_items"]
     ]
+
+
+def test_layout_no_duplicate_extraction():
+
+    result = extract(
+        ROOT / "synthetic" / "inv-0001.pdf",
+        use_layout=True
+    )
+
+    assert result["document"] is not None
+
+    assert len(
+        result["document"]["line_items"]
+    ) == 5
+
+    assert result["issues"] == []
+
+    assert result["status"] == "extracted"
