@@ -2,6 +2,7 @@ import os
 
 from pydantic import BaseModel, Field
 
+from decimal import Decimal
 
 class VisionSettings(BaseModel):
 
@@ -55,3 +56,28 @@ class VisionSettings(BaseModel):
                 "2"
             )
         )
+class RoutingSettings(BaseModel):
+
+    min_ocr_confidence: float = Field(
+        default=85,
+        ge=0,
+        le=100
+    )
+
+    max_vision_calls: int = Field(
+        default=4,
+        ge=0,
+        le=6
+    )
+
+    input_usd_per_million: Decimal | None = Field(
+        default=None,
+        ge=0,
+        allow_inf_nan=False
+    )
+
+    output_usd_per_million: Decimal | None = Field(
+        default=None,
+        ge=0,
+        allow_inf_nan=False
+    )
