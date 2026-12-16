@@ -1,0 +1,2776 @@
+{
+  "original_document": {
+    "document_id": "inv-0003",
+    "po_number": "PO-0003",
+    "vendor": "Cedar Fictional Components",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-03",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "12",
+        "unit_price": "345.00",
+        "discount": "0.00",
+        "tax_rate": "18",
+        "line_total": "4140.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "3",
+        "unit_price": "63.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "179.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "10",
+        "unit_price": "80.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "800.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "13",
+        "unit_price": "182.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2361.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "12",
+        "unit_price": "123.00",
+        "discount": "5.00",
+        "tax_rate": "12",
+        "line_total": "1471.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-005",
+        "description": "Safety Gloves",
+        "quantity": "7",
+        "unit_price": "383.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2676.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-006",
+        "description": "Plastic Tray",
+        "quantity": "3",
+        "unit_price": "351.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "1043.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-007",
+        "description": "Storage Box",
+        "quantity": "18",
+        "unit_price": "165.00",
+        "discount": "0.00",
+        "tax_rate": "12",
+        "line_total": "2970.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-008",
+        "description": "Rubber Seal",
+        "quantity": "13",
+        "unit_price": "178.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "2304.00",
+        "page": 3
+      }
+    ],
+    "subtotal": "17944.00",
+    "total_tax": "2700.60",
+    "grand_total": "20644.60",
+    "provenance": [
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              90,
+              307,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              407,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              822,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 3 63.00 10.00 5 179.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              890,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 10 80.00 0.00 5 800.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              90,
+              307,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              407,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 13 182.00 5.00 18 2361.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              822,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 12 123.00 5.00 12 1471.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.5",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              890,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-005 Safety Gloves 7 383.00 5.00 18 2676.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              307,
+              188,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              407,
+              292,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.6",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              755,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-006 Plastic Tray 3 351.00 10.00 5 1043.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.7",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              822,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-007 Storage Box 18 165.00 0.00 12 2970.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.8",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              890,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-008 Rubber Seal 13 178.00 10.00 18 2304.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "grand_total",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "invoice",
+    "invoice_number": "INV-0003",
+    "due_date": "2026-02-02"
+  },
+  "current_document": {
+    "document_id": "inv-0003",
+    "po_number": "PO-0003",
+    "vendor": "Cedar Fictional Components",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-03",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "12",
+        "unit_price": "345.00",
+        "discount": "0.00",
+        "tax_rate": "18",
+        "line_total": "4140.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "3",
+        "unit_price": "63.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "179.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "10",
+        "unit_price": "80.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "800.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "13",
+        "unit_price": "182.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2361.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "12",
+        "unit_price": "123.00",
+        "discount": "5.00",
+        "tax_rate": "12",
+        "line_total": "1471.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-005",
+        "description": "Safety Gloves",
+        "quantity": "7",
+        "unit_price": "383.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2676.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-006",
+        "description": "Plastic Tray",
+        "quantity": "3",
+        "unit_price": "351.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "1043.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-007",
+        "description": "Storage Box",
+        "quantity": "18",
+        "unit_price": "165.00",
+        "discount": "0.00",
+        "tax_rate": "12",
+        "line_total": "2970.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-008",
+        "description": "Rubber Seal",
+        "quantity": "13",
+        "unit_price": "178.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "2304.00",
+        "page": 3
+      }
+    ],
+    "subtotal": "17944.00",
+    "total_tax": "2700.60",
+    "grand_total": "20644.60",
+    "provenance": [
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              90,
+              307,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              407,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              822,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 3 63.00 10.00 5 179.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              890,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 10 80.00 0.00 5 800.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              90,
+              307,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              407,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 13 182.00 5.00 18 2361.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              822,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 12 123.00 5.00 12 1471.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.5",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              890,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-005 Safety Gloves 7 383.00 5.00 18 2676.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              257,
+              294,
+              25
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-02-02"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              307,
+              188,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              357,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              407,
+              292,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              457,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              507,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              557,
+              351,
+              25
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.6",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              755,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-006 Plastic Tray 3 351.00 10.00 5 1043.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.7",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              822,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-007 Storage Box 18 165.00 0.00 12 2970.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.8",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              890,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-008 Rubber Seal 13 178.00 10.00 18 2304.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "grand_total",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "invoice",
+    "invoice_number": "INV-0003",
+    "due_date": "2026-02-02"
+  },
+  "purchase_order": {
+    "document_id": "po-0003",
+    "po_number": "PO-0003",
+    "vendor": "Cedar Fictional Components",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-03",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "12",
+        "unit_price": "335.00",
+        "discount": "0.00",
+        "tax_rate": "18",
+        "line_total": "4020.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "3",
+        "unit_price": "63.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "179.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "10",
+        "unit_price": "80.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "800.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "13",
+        "unit_price": "182.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2361.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "12",
+        "unit_price": "123.00",
+        "discount": "5.00",
+        "tax_rate": "12",
+        "line_total": "1471.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-005",
+        "description": "Safety Gloves",
+        "quantity": "7",
+        "unit_price": "383.00",
+        "discount": "5.00",
+        "tax_rate": "18",
+        "line_total": "2676.00",
+        "page": 2
+      },
+      {
+        "sku": "SKU-006",
+        "description": "Plastic Tray",
+        "quantity": "3",
+        "unit_price": "351.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "1043.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-007",
+        "description": "Storage Box",
+        "quantity": "18",
+        "unit_price": "165.00",
+        "discount": "0.00",
+        "tax_rate": "12",
+        "line_total": "2970.00",
+        "page": 3
+      },
+      {
+        "sku": "SKU-008",
+        "description": "Rubber Seal",
+        "quantity": "13",
+        "unit_price": "178.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "2304.00",
+        "page": 3
+      }
+    ],
+    "subtotal": "17824.00",
+    "total_tax": "2679.00",
+    "grand_total": "20503.00",
+    "provenance": [
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              90,
+              257,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              307,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              92,
+              357,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              407,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              457,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              822,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 3 63.00 10.00 5 179.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              890,
+              1208,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 10 80.00 0.00 5 800.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              90,
+              257,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              307,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              92,
+              357,
+              293,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              407,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              457,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              755,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 13 182.00 5.00 18 2361.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              822,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 12 123.00 5.00 12 1471.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.5",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 2,
+            "bbox": [
+              91,
+              890,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-005 Safety Gloves 7 383.00 5.00 18 2676.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              257,
+              189,
+              30
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              307,
+              311,
+              25
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-03"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              92,
+              357,
+              292,
+              25
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0003"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              407,
+              389,
+              30
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              457,
+              492,
+              30
+            ],
+            "method": "ocr",
+            "text": "Vendor: Cedar Fictional Components"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.6",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-006 Plastic Tray 3 351.00 10.00 5 1043.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.7",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              822,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-007 Storage Box 18 165.00 0.00 12 2970.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.8",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              91,
+              890,
+              1223,
+              35
+            ],
+            "method": "ocr",
+            "text": "SKU-008 Rubber Seal 13 178.00 10.00 18 2304.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17824.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2679.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "grand_total",
+        "evidence": [
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20503.00"
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "purchase_order"
+  },
+  "original_reconciliation": {
+    "invoice_id": "inv-0003",
+    "purchase_order_id": "po-0003",
+    "status": "needs_review",
+    "discrepancies": [
+      {
+        "code": "unit_price_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: unit_price_mismatch",
+        "expected": "335.00",
+        "observed": "345.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "line_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: line_total_mismatch",
+        "expected": "4020.00",
+        "observed": "4140.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "subtotal_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: subtotal_mismatch",
+        "expected": "17824.00",
+        "observed": "17944.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17824.00"
+          }
+        ]
+      },
+      {
+        "code": "total_tax_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: total_tax_mismatch",
+        "expected": "2679.00",
+        "observed": "2700.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2679.00"
+          }
+        ]
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "20503.00",
+        "observed": "20644.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20503.00"
+          }
+        ]
+      }
+    ]
+  },
+  "current_reconciliation": {
+    "invoice_id": "inv-0003",
+    "purchase_order_id": "po-0003",
+    "status": "needs_review",
+    "discrepancies": [
+      {
+        "code": "unit_price_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: unit_price_mismatch",
+        "expected": "335.00",
+        "observed": "345.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "line_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: line_total_mismatch",
+        "expected": "4020.00",
+        "observed": "4140.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "subtotal_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: subtotal_mismatch",
+        "expected": "17824.00",
+        "observed": "17944.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17824.00"
+          }
+        ]
+      },
+      {
+        "code": "total_tax_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: total_tax_mismatch",
+        "expected": "2679.00",
+        "observed": "2700.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2679.00"
+          }
+        ]
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "20503.00",
+        "observed": "20644.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20503.00"
+          }
+        ]
+      }
+    ]
+  },
+  "original_review_task": {
+    "review_id": "f89493ca-4e29-4bb9-9311-ee0491888d90",
+    "document_id": "inv-0003",
+    "status": "open",
+    "comments": [],
+    "discrepancies": [
+      {
+        "code": "unit_price_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: unit_price_mismatch",
+        "expected": "335.00",
+        "observed": "345.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "line_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: line_total_mismatch",
+        "expected": "4020.00",
+        "observed": "4140.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "subtotal_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: subtotal_mismatch",
+        "expected": "17824.00",
+        "observed": "17944.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17824.00"
+          }
+        ]
+      },
+      {
+        "code": "total_tax_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: total_tax_mismatch",
+        "expected": "2679.00",
+        "observed": "2700.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2679.00"
+          }
+        ]
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "20503.00",
+        "observed": "20644.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20503.00"
+          }
+        ]
+      }
+    ]
+  },
+  "current_review_task": {
+    "review_id": "f89493ca-4e29-4bb9-9311-ee0491888d90",
+    "document_id": "inv-0003",
+    "status": "open",
+    "comments": [],
+    "discrepancies": [
+      {
+        "code": "unit_price_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: unit_price_mismatch",
+        "expected": "335.00",
+        "observed": "345.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "line_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: line_total_mismatch",
+        "expected": "4020.00",
+        "observed": "4140.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 345.00 0.00 18 4140.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 1,
+            "bbox": [
+              91,
+              755,
+              1223,
+              36
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 12 335.00 0.00 18 4020.00"
+          }
+        ]
+      },
+      {
+        "code": "subtotal_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: subtotal_mismatch",
+        "expected": "17824.00",
+        "observed": "17944.00",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17944.00"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1707,
+              263,
+              25
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 17824.00"
+          }
+        ]
+      },
+      {
+        "code": "total_tax_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: total_tax_mismatch",
+        "expected": "2679.00",
+        "observed": "2700.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2700.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1764,
+              258,
+              25
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 2679.00"
+          }
+        ]
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "20503.00",
+        "observed": "20644.60",
+        "evidence": [
+          {
+            "document_id": "inv-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20644.60"
+          },
+          {
+            "document_id": "po-0003",
+            "page": 3,
+            "bbox": [
+              90,
+              1822,
+              312,
+              25
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 20503.00"
+          }
+        ]
+      }
+    ]
+  },
+  "original_extraction_warnings": {
+    "invoice": [],
+    "purchase_order": []
+  },
+  "unresolved_extraction_warnings": [],
+  "audit_events": [],
+  "evidence_previews": [
+    {
+      "discrepancy_number": 1,
+      "code": "unit_price_mismatch",
+      "document_id": "inv-0003",
+      "page": 1,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_1_source_1.png"
+    },
+    {
+      "discrepancy_number": 1,
+      "code": "unit_price_mismatch",
+      "document_id": "po-0003",
+      "page": 1,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_1_source_2.png"
+    },
+    {
+      "discrepancy_number": 2,
+      "code": "line_total_mismatch",
+      "document_id": "inv-0003",
+      "page": 1,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_2_source_1.png"
+    },
+    {
+      "discrepancy_number": 2,
+      "code": "line_total_mismatch",
+      "document_id": "po-0003",
+      "page": 1,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_2_source_2.png"
+    },
+    {
+      "discrepancy_number": 3,
+      "code": "subtotal_mismatch",
+      "document_id": "inv-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_3_source_1.png"
+    },
+    {
+      "discrepancy_number": 3,
+      "code": "subtotal_mismatch",
+      "document_id": "po-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_3_source_2.png"
+    },
+    {
+      "discrepancy_number": 4,
+      "code": "total_tax_mismatch",
+      "document_id": "inv-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_4_source_1.png"
+    },
+    {
+      "discrepancy_number": 4,
+      "code": "total_tax_mismatch",
+      "document_id": "po-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_4_source_2.png"
+    },
+    {
+      "discrepancy_number": 5,
+      "code": "grand_total_mismatch",
+      "document_id": "inv-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_5_source_1.png"
+    },
+    {
+      "discrepancy_number": 5,
+      "code": "grand_total_mismatch",
+      "document_id": "po-0003",
+      "page": 3,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_5_source_2.png"
+    }
+  ]
+}
