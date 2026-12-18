@@ -5,6 +5,11 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
+from app.api.document_routes import (
+    create_document_router,
+)
+
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -81,6 +86,10 @@ def create_app(
 
         return counts
 
+    
+    api.include_router(
+        create_document_router(path)
+    )
     return api
 
 
