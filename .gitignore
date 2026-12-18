@@ -25,3 +25,8 @@ reports/*.json
 # Operating system files
 .DS_Store
 Thumbs.db
+
+storage/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
