@@ -9,6 +9,9 @@ from app.api.document_routes import (
     create_document_router,
 )
 
+from app.api.reconciliation_routes import (
+    create_reconciliation_router,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -90,6 +93,11 @@ def create_app(
     api.include_router(
         create_document_router(path)
     )
+
+    api.include_router(
+        create_reconciliation_router(path)
+    )
+
     return api
 
 
