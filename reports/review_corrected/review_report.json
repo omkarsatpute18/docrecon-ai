@@ -1,0 +1,1066 @@
+{
+  "original_document": {
+    "document_id": "inv-0001",
+    "po_number": "PO-0001",
+    "vendor": "Aster Fictional Supplies",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-01",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "1",
+        "unit_price": "180.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "180.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "5",
+        "unit_price": "92.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "450.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "18",
+        "unit_price": "84.00",
+        "discount": "10.00",
+        "tax_rate": "12",
+        "line_total": "1502.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "2",
+        "unit_price": "55.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "110.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "8",
+        "unit_price": "298.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "2374.00",
+        "page": 1
+      }
+    ],
+    "subtotal": "4616.00",
+    "total_tax": "394.44",
+    "grand_total": "5018.44",
+    "provenance": [
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              258,
+              345,
+              23
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0001"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              308,
+              425,
+              29
+            ],
+            "method": "ocr",
+            "text": "Vendor: Aster Fictional Supplies"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              92,
+              358,
+              388,
+              29
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              408,
+              286,
+              23
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0001"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              458,
+              305,
+              23
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-01"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              508,
+              188,
+              29
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              92,
+              558,
+              289,
+              23
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-01-31"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              759,
+              1207,
+              22
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 1 180.00 0.00 5 180.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              821,
+              1207,
+              37
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 5 92.00 10.00 18 450.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              894,
+              1222,
+              27
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 18 84.00 10.00 12 1502.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              962,
+              1207,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 2 55.00 0.00 5 110.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1030,
+              1222,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 8 298.00 10.00 5 2374.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1708,
+              245,
+              23
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 4616.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              90,
+              1765,
+              241,
+              23
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 394.44"
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "invoice",
+    "invoice_number": "INV-0001",
+    "due_date": "2026-01-31"
+  },
+  "current_document": {
+    "document_id": "inv-0001",
+    "po_number": "PO-0001",
+    "vendor": "Aster Fictional Supplies",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-01",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "1",
+        "unit_price": "180.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "180.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "5",
+        "unit_price": "92.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "450.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "18",
+        "unit_price": "84.00",
+        "discount": "10.00",
+        "tax_rate": "12",
+        "line_total": "1502.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "2",
+        "unit_price": "55.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "110.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "8",
+        "unit_price": "298.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "2374.00",
+        "page": 1
+      }
+    ],
+    "subtotal": "4616.00",
+    "total_tax": "394.44",
+    "grand_total": "5010.44",
+    "provenance": [
+      {
+        "field_path": "invoice_number",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              258,
+              345,
+              23
+            ],
+            "method": "ocr",
+            "text": "Invoice Number: INV-0001"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              308,
+              425,
+              29
+            ],
+            "method": "ocr",
+            "text": "Vendor: Aster Fictional Supplies"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              92,
+              358,
+              388,
+              29
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              408,
+              286,
+              23
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0001"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              458,
+              305,
+              23
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-01"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              508,
+              188,
+              29
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "due_date",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              92,
+              558,
+              289,
+              23
+            ],
+            "method": "ocr",
+            "text": "Due Date: 2026-01-31"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              759,
+              1207,
+              22
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 1 180.00 0.00 5 180.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              821,
+              1207,
+              37
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 5 92.00 10.00 18 450.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              894,
+              1222,
+              27
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 18 84.00 10.00 12 1502.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              962,
+              1207,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 2 55.00 0.00 5 110.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1030,
+              1222,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 8 298.00 10.00 5 2374.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1708,
+              245,
+              23
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 4616.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": [
+              90,
+              1765,
+              241,
+              23
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 394.44"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "grand_total",
+        "evidence": [
+          {
+            "document_id": "inv-0001",
+            "page": 1,
+            "bbox": null,
+            "method": "human",
+            "text": null
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "invoice",
+    "invoice_number": "INV-0001",
+    "due_date": "2026-01-31"
+  },
+  "purchase_order": {
+    "document_id": "po-0001",
+    "po_number": "PO-0001",
+    "vendor": "Aster Fictional Supplies",
+    "buyer": "Orchid Fictional Buyer",
+    "issue_date": "2026-01-01",
+    "currency": "INR",
+    "line_items": [
+      {
+        "sku": "SKU-000",
+        "description": "Steel Bolts",
+        "quantity": "1",
+        "unit_price": "180.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "180.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-001",
+        "description": "Copper Cable",
+        "quantity": "5",
+        "unit_price": "92.00",
+        "discount": "10.00",
+        "tax_rate": "18",
+        "line_total": "450.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-002",
+        "description": "Packing Tape",
+        "quantity": "18",
+        "unit_price": "84.00",
+        "discount": "10.00",
+        "tax_rate": "12",
+        "line_total": "1502.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-003",
+        "description": "Paper Ream",
+        "quantity": "2",
+        "unit_price": "55.00",
+        "discount": "0.00",
+        "tax_rate": "5",
+        "line_total": "110.00",
+        "page": 1
+      },
+      {
+        "sku": "SKU-004",
+        "description": "Desk Lamp",
+        "quantity": "8",
+        "unit_price": "298.00",
+        "discount": "10.00",
+        "tax_rate": "5",
+        "line_total": "2374.00",
+        "page": 1
+      }
+    ],
+    "subtotal": "4616.00",
+    "total_tax": "394.44",
+    "grand_total": "5010.44",
+    "provenance": [
+      {
+        "field_path": "vendor",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              258,
+              425,
+              29
+            ],
+            "method": "ocr",
+            "text": "Vendor: Aster Fictional Supplies"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "buyer",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              92,
+              308,
+              388,
+              29
+            ],
+            "method": "ocr",
+            "text": "Buyer: Orchid Fictional Buyer"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "po_number",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              358,
+              286,
+              23
+            ],
+            "method": "ocr",
+            "text": "PO Number: PO-0001"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "issue_date",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              93,
+              408,
+              305,
+              23
+            ],
+            "method": "ocr",
+            "text": "Issue Date: 2026-01-01"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "currency",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              458,
+              188,
+              29
+            ],
+            "method": "ocr",
+            "text": "Currency: INR"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.0",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              759,
+              1207,
+              22
+            ],
+            "method": "ocr",
+            "text": "SKU-000 Steel Bolts 1 180.00 0.00 5 180.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.1",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              821,
+              1207,
+              37
+            ],
+            "method": "ocr",
+            "text": "SKU-001 Copper Cable 5 92.00 10.00 18 450.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.2",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              894,
+              1222,
+              27
+            ],
+            "method": "ocr",
+            "text": "SKU-002 Packing Tape 18 84.00 10.00 12 1502.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.3",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              962,
+              1207,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-003 Paper Ream 2 55.00 0.00 5 110.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "line_items.4",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1030,
+              1222,
+              26
+            ],
+            "method": "ocr",
+            "text": "SKU-004 Desk Lamp 8 298.00 10.00 5 2374.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "subtotal",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1708,
+              245,
+              23
+            ],
+            "method": "ocr",
+            "text": "Subtotal: 4616.00"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "total_tax",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              90,
+              1765,
+              241,
+              23
+            ],
+            "method": "ocr",
+            "text": "Total Tax: 394.44"
+          }
+        ],
+        "uncertainty": null
+      },
+      {
+        "field_path": "grand_total",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1823,
+              293,
+              23
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 5010.44"
+          }
+        ],
+        "uncertainty": null
+      }
+    ],
+    "document_type": "purchase_order"
+  },
+  "original_reconciliation": {
+    "invoice_id": "inv-0001",
+    "purchase_order_id": "po-0001",
+    "status": "needs_review",
+    "discrepancies": [
+      {
+        "code": "invoice_validation:arithmetic:grand_total",
+        "severity": "high",
+        "description": "invoice: arithmetic:grand_total",
+        "expected": "5010.44",
+        "observed": "5018.44",
+        "evidence": []
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "5010.44",
+        "observed": "5018.44",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1823,
+              293,
+              23
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 5010.44"
+          }
+        ]
+      }
+    ]
+  },
+  "current_reconciliation": {
+    "invoice_id": "inv-0001",
+    "purchase_order_id": "po-0001",
+    "status": "matched",
+    "discrepancies": []
+  },
+  "original_review_task": {
+    "review_id": "2d42205d-644c-4c9b-a24a-32cf5f7c8099",
+    "document_id": "inv-0001",
+    "status": "open",
+    "comments": [],
+    "discrepancies": [
+      {
+        "code": "invoice_validation:arithmetic:grand_total",
+        "severity": "high",
+        "description": "invoice: arithmetic:grand_total",
+        "expected": "5010.44",
+        "observed": "5018.44",
+        "evidence": []
+      },
+      {
+        "code": "grand_total_mismatch",
+        "severity": "high",
+        "description": "Invoice differs from purchase order: grand_total_mismatch",
+        "expected": "5010.44",
+        "observed": "5018.44",
+        "evidence": [
+          {
+            "document_id": "po-0001",
+            "page": 1,
+            "bbox": [
+              91,
+              1823,
+              293,
+              23
+            ],
+            "method": "ocr",
+            "text": "Grand Total: 5010.44"
+          }
+        ]
+      }
+    ]
+  },
+  "current_review_task": null,
+  "original_extraction_warnings": {
+    "invoice": [
+      "arithmetic:grand_total"
+    ],
+    "purchase_order": []
+  },
+  "unresolved_extraction_warnings": [],
+  "audit_events": [
+    {
+      "event_id": "77365e26-6b7c-4d47-b413-cddad5308398",
+      "timestamp": "2026-12-16T11:51:03.945614+00:00",
+      "document_id": "inv-0001",
+      "action": "correct_extraction",
+      "reviewer": "demo-reviewer",
+      "reason": "Corrected simulated OCR error after inspecting printed grand total",
+      "field": "grand_total",
+      "before": "5018.44",
+      "after": "5010.44",
+      "page": 1
+    }
+  ],
+  "evidence_previews": [
+    {
+      "discrepancy_number": 2,
+      "code": "grand_total_mismatch",
+      "document_id": "po-0001",
+      "page": 1,
+      "preview_type": "crop",
+      "file": "evidence/discrepancy_2_source_1.png"
+    }
+  ]
+}
