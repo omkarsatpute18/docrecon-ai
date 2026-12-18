@@ -1,0 +1,87 @@
+import os
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DEFAULT_DATABASE = (
+    PROJECT_ROOT / "storage" / "docrecon.sqlite3"
+)
+
+TABLES = (
+    "documents",
+    "jobs",
+    "reconciliations",
+    "review_tasks",
+    "audit_events",
+)
+
+
+def create_app(
+    database_path: str | Path | None = None,
+) -> FastAPI:
+
+    path = Path(
+        database_path
+        or os.getenv("DOCRECON_DB_PATH")
+        or DEFAULT_DATABASE
+    ).resolve()
+
+    api = FastAPI(
+        title="DocRecon AI",
+        description=(
+            "Document intelligence and "
+            "invoice reconciliation API"
+        ),
+        version="0.1.0",
+    )
+
+    @api.get("/health", tags=["System"])
+    def health() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "service": "docrecon-ai",
+        }
+
+    @api.get("/api/v1/summary", tags=["Database"])
+    def summary() -> dict[str, int]:
+
+        try:
+            uri = path.as_uri() + "?mode=ro"
+
+            with closing(
+                sqlite3.connect(
+                    uri,
+                    uri=True,
+                    timeout=5,
+                )
+            ) as connection:
+
+                connection.execute("BEGIN")
+
+                counts = {
+                    table: connection.execute(
+                        f"SELECT COUNT(*) FROM {table}"
+                    ).fetchone()[0]
+                    for table in TABLES
+                }
+
+        except sqlite3.Error as exc:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Document database is unavailable "
+                    "or not initialized."
+                ),
+            ) from exc
+
+        return counts
+
+    return api
+
+
+app = create_app()
