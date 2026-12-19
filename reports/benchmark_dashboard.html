@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>DocRecon AI - Benchmark Report</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    background: #f3f4ef;
+    color: #26332e;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+h1 {
+    margin-bottom: 5px;
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+section {
+    background: white;
+    border: 1px solid #d7ddd7;
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e4e7e4;
+}
+
+th {
+    background: #edf1ed;
+}
+
+.metric {
+    margin-bottom: 20px;
+}
+
+.metric-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.track {
+    background: #e7ebe7;
+    height: 12px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: #285c49;
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+    <h1>DocRecon AI</h1>
+
+    <p>Evaluation and benchmark results</p>
+
+</header>
+
+<section>
+
+    <h2>Held-out test performance</h2>
+
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Field accuracy</span>
+
+            <strong>91.00%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 91.00%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Line item F1</span>
+
+            <strong>93.33%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 93.33%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Review decision accuracy</span>
+
+            <strong>90.00%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 90.00%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Discrepancy alert precision</span>
+
+            <strong>88.89%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 88.89%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Discrepancy alert recall</span>
+
+            <strong>100.00%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 100.00%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <div class="metric">
+
+        <div class="metric-label">
+
+            <span>Discrepancy alert F1</span>
+
+            <strong>94.12%</strong>
+
+        </div>
+
+        <div class="track">
+
+            <div class="fill"
+                 style="width: 94.12%">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+
+</section>
+
+
+        <section>
+            <h2>Extraction performance</h2>
+            <table><thead><tr><th>Metric</th><th>Development</th><th>Test</th></tr></thead><tbody><tr><td>Documents</td><td>12</td><td>20</td></tr><tr><td>Field accuracy</td><td>85.00%</td><td>91.00%</td></tr><tr><td>Item precision</td><td>100.00%</td><td>100.00%</td></tr><tr><td>Item recall</td><td>86.67%</td><td>87.50%</td></tr><tr><td>Item F1</td><td>92.86%</td><td>93.33%</td></tr><tr><td>Extraction errors</td><td>2</td><td>4</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Held-out test latency</h2>
+            <table><thead><tr><th>Metric</th><th>Seconds</th></tr></thead><tbody><tr><td>Mean</td><td>6.623</td></tr><tr><td>Median</td><td>6.857</td></tr><tr><td>P95</td><td>10.312</td></tr><tr><td>Maximum</td><td>11.05</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Selective routing</h2>
+            <table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>OCR confidence threshold</td><td>85.0</td></tr><tr><td>Routed documents</td><td>4</td></tr><tr><td>Selected pages</td><td>6</td></tr><tr><td>Total pages</td><td>38</td></tr><tr><td>Page routing rate</td><td>15.79%</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Reconciliation agreement</h2>
+            <table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Status agreement</td><td>90.00%</td></tr><tr><td>PO selection agreement</td><td>90.00%</td></tr><tr><td>Exact discrepancy code agreement</td><td>80.00%</td></tr><tr><td>Discrepancy code precision</td><td>52.38%</td></tr><tr><td>Discrepancy code recall</td><td>88.00%</td></tr><tr><td>Discrepancy code F1</td><td>65.67%</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Independent scenario validation</h2>
+            <table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Decision accuracy</td><td>90.00%</td></tr><tr><td>Precision</td><td>88.89%</td></tr><tr><td>Recall</td><td>100.00%</td></tr><tr><td>Specificity</td><td>50.00%</td></tr><tr><td>F1 score</td><td>94.12%</td></tr><tr><td>True positives</td><td>8</td></tr><tr><td>True negatives</td><td>1</td></tr><tr><td>False positives</td><td>1</td></tr><tr><td>False negatives</td><td>0</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Scenario breakdown</h2>
+            <table><thead><tr><th>Invoice</th><th>Scenario</th><th>Expected</th><th>Predicted</th><th>Exact codes</th></tr></thead><tbody><tr><td>inv-0031</td><td>match</td><td>matched</td><td>matched</td><td>Yes</td></tr><tr><td>inv-0032</td><td>quantity</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0033</td><td>price</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0034</td><td>missing</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0035</td><td>extra</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0036</td><td>tax</td><td>needs_review</td><td>needs_review</td><td>No</td></tr><tr><td>inv-0037</td><td>grand_total</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0038</td><td>unmatched</td><td>unmatched</td><td>unmatched</td><td>Yes</td></tr><tr><td>inv-0039</td><td>duplicate</td><td>needs_review</td><td>needs_review</td><td>Yes</td></tr><tr><td>inv-0040</td><td>match</td><td>matched</td><td>needs_review</td><td>No</td></tr></tbody></table>
+        </section>
+        
+        <section>
+            <h2>Hosted vision comparison</h2>
+            <table><thead><tr><th>Metric</th><th>OCR only</th><th>Selective</th></tr></thead><tbody><tr><td>Field accuracy</td><td>91.00%</td><td>91.00%</td></tr><tr><td>Item F1</td><td>93.33%</td><td>93.33%</td></tr><tr><td>API call attempts</td><td>0</td><td>6</td></tr><tr><td>Extraction errors</td><td>4</td><td>4</td></tr><tr><td>Cost estimate complete</td><td>True</td><td>False</td></tr></tbody></table>
+        </section>
+        
+
+<section>
+
+    <h2>Evaluation limitations</h2>
+
+    <ul>
+        <li>The benchmark uses synthetic documents and a small held-out test dataset.</li><li>Reconciliation code agreement is measured against the reconciliation engine operating on ground-truth documents.</li><li>A correct review decision does not guarantee that the actual discrepancy was identified.</li><li>Zero false negatives on this dataset does not guarantee zero false negatives in production.</li><li>Hosted vision usage reporting was incomplete. Actual API cost cannot be established from this experiment.</li>
+    </ul>
+
+</section>
+
+</main>
+
+</body>
+
+</html>
