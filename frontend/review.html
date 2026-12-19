@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/assets/review.css">
     <link rel="stylesheet" href="/assets/theme.css">
     <script src="/assets/review.js" defer></script>
+    <script src="/assets/review_actions.js" defer></script>
 </head>
 
 <body class="review-ui">
@@ -86,6 +87,156 @@
         </article>
 
     </section>
+
+    <section class="panel items-panel" id="review-actions">
+
+    <h2>Reviewer actions</h2>
+
+    <div id="action-message" role="status"></div>
+
+    <div class="reviewer-details">
+
+        <label for="reviewer-name">Reviewer name</label>
+
+        <input
+            id="reviewer-name"
+            type="text"
+            placeholder="Enter your name"
+            maxlength="100"
+            required
+        >
+
+    </div>
+
+    <div class="action-grid">
+
+        <form id="correction-form">
+
+            <fieldset id="correction-group" disabled>
+
+                <legend>Correct extraction</legend>
+
+                <label for="correction-field">
+                    Field to correct
+                </label>
+
+                <select id="correction-field" required>
+                </select>
+
+                <p id="current-field-value"></p>
+
+                <label for="corrected-value">
+                    Corrected value
+                </label>
+
+                <input
+                    type="text"
+                    id="corrected-value"
+                    required
+                >
+
+                <p id="correction-source"></p>
+
+                <label for="correction-reason">
+                    Reason for correction
+                </label>
+
+                <textarea
+                    id="correction-reason"
+                    rows="3"
+                    required
+                ></textarea>
+
+                <label class="verification-label">
+
+                    <input
+                        type="checkbox"
+                        id="correction-checked"
+                        required
+                    >
+
+                    I verified this value against the
+                    original invoice.
+
+                </label>
+
+                <button
+                    id="save-correction"
+                    type="submit"
+                    disabled
+                >
+                    Save correction
+                </button>
+
+            </fieldset>
+
+        </form>
+
+        <form id="confirmation-form">
+
+            <fieldset id="confirmation-group" disabled>
+
+                <legend>Confirm discrepancy</legend>
+
+                <label for="confirmation-discrepancy">
+                    Discrepancy
+                </label>
+
+                <select
+                    id="confirmation-discrepancy"
+                    required
+                ></select>
+
+                <p id="confirmation-source"></p>
+
+                <label for="confirmation-reason">
+                    Reason for confirmation
+                </label>
+
+                <textarea
+                    id="confirmation-reason"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <label class="verification-label">
+
+                    <input
+                        type="checkbox"
+                        id="confirmation-checked"
+                        required
+                    >
+
+                    I checked the source documents and
+                    confirm that this discrepancy is genuine.
+
+                </label>
+
+                <button
+                    id="save-confirmation"
+                    type="submit"
+                    disabled
+                >
+                    Confirm discrepancy
+                </button>
+
+            </fieldset>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="panel items-panel">
+
+    <h2>Audit history</h2>
+
+    <div id="audit-history">
+        Loading audit history...
+    </div>
+
+</section>
 
     <section class="panel items-panel">
 

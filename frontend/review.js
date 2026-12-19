@@ -10,11 +10,20 @@ let state = {
     document: null,
     revision: null,
     reconciliationId: null,
-    result: null
+    result: null,
+    ready: false,
+    preview: null
 };
 
 let previewUrl = null;
 let previewRequest = 0;
+
+function announceReviewChange() {
+
+    document.dispatchEvent(
+        new Event("review:changed")
+    );
+}
 
 
 async function getJSON(url) {
@@ -154,9 +163,18 @@ function showFullPage() {
         `${encodeURIComponent(documentId)}/pages/${page}`;
 
     return showPreview(
-        url,
-        `${documentId} | Page ${page}`
-    );
+
+    url,
+
+    `${documentId} | Page ${page}`,
+
+    {
+        kind: "page",
+        documentId: documentId,
+        page: page,
+        reconciliationId: state.reconciliationId
+    }
+);
 }
 
 
@@ -179,9 +197,20 @@ function showEvidence(
         `?${query.toString()}`;
 
     return showPreview(
-        url,
-        fullPage ? "Full-page evidence" : "Cropped evidence"
-    );
+
+    url,
+
+    fullPage
+        ? "Full-page evidence"
+        : "Cropped evidence",
+
+    {
+        kind: "evidence",
+        discrepancyIndex: discrepancyIndex,
+        evidenceIndex: evidenceIndex,
+        reconciliationId: state.reconciliationId
+    }
+);
 }
 
 
@@ -433,6 +462,16 @@ async function loadWorkspace() {
 
     clearError();
 
+    state.ready = false;
+
+    state.preview = null;
+
+    ++previewRequest;
+
+    $("document-preview").hidden = true;
+
+    announceReviewChange();
+
     if (!invoiceId) {
 
         showError("No invoice ID was provided.");
@@ -458,16 +497,21 @@ async function loadWorkspace() {
                 )
             ]);
 
-        state.document = documentData.current?.document;
+        state.document =
+            documentData.current?.document;
 
-        state.revision = documentData.revision;
+        state.revision =
+            documentData.revision;
 
         state.reconciliationId =
             reconciliationData.reconciliation_id;
 
-        state.result = reconciliationData.result;
+        state.result =
+            reconciliationData.result;
 
         renderSourceDocuments();
+
+        $("page-number").value = 1;
 
         renderFields();
 
@@ -477,6 +521,8 @@ async function loadWorkspace() {
 
         await showFullPage();
 
+        state.ready = true;
+
     } catch (error) {
 
         showError(error.message);
@@ -484,36 +530,9 @@ async function loadWorkspace() {
     } finally {
 
         $("refresh-button").disabled = false;
+
+        announceReviewChange();
     }
 }
-
-
-$("preview-button").addEventListener(
-    "click",
-    showFullPage
-);
-
-$("source-document").addEventListener(
-    "change",
-    () => {
-
-        $("page-number").value = 1;
-
-        showFullPage();
-    }
-);
-
-$("refresh-button").addEventListener(
-    "click",
-    loadWorkspace
-);
-
-window.addEventListener("pagehide", () => {
-
-    if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-    }
-});
-
 
 loadWorkspace();
