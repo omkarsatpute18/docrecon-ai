@@ -30,6 +30,8 @@ from app.api.report_routes import (
     create_report_router,
 )
 
+from app.api.web_routes import mount_frontend
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_DATABASE = (
@@ -129,6 +131,8 @@ def create_app(
     api.include_router(
         create_report_router(path)
     )
+
+    mount_frontend(api)
 
 
     return api

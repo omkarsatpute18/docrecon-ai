@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DocRecon AI | Document Intelligence</title>
+
+    <link rel="stylesheet" href="/assets/styles.css">
+
+    <script src="/assets/app.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">DR</div>
+            <div>
+                <h1>DocRecon AI</h1>
+                <p>Document Intelligence</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#overview">Overview</a>
+            <a href="#upload">Upload documents</a>
+            <a href="#documents">Documents</a>
+            <a href="#reconciliation">Reconciliation</a>
+            <a href="#reviews">Review queue</a>
+            <a href="#jobs">Processing jobs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/docs" target="_blank" rel="noopener">
+                API documentation ↗
+            </a>
+            <span>Local development workspace</span>
+        </div>
+
+    </aside>
+
+    <main class="workspace">
+
+        <header class="topbar">
+            <div>
+                <h2>Document intelligence</h2>
+                <p>Extract, reconcile and review documents.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div id="connection" class="connection">
+                    Connecting...
+                </div>
+
+                <button id="refresh-button"
+                        class="button secondary"
+                        data-action>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <div id="notice"
+             class="notice"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section id="overview">
+
+            <div class="section-heading">
+                <h2>Overview</h2>
+                <span id="last-updated"></span>
+            </div>
+
+            <div class="metrics">
+
+                <article class="metric">
+                    <span>Stored documents</span>
+                    <strong id="metric-documents">—</strong>
+                </article>
+
+                <article class="metric success">
+                    <span>Matched invoices</span>
+                    <strong id="metric-matched">—</strong>
+                </article>
+
+                <article class="metric warning">
+                    <span>Open reviews</span>
+                    <strong id="metric-reviews">—</strong>
+                </article>
+
+                <article class="metric danger">
+                    <span>Failed jobs</span>
+                    <strong id="metric-failed">—</strong>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="upload" class="panel">
+
+            <div class="section-heading">
+                <h2>Upload document</h2>
+            </div>
+
+            <form id="upload-form">
+
+                <div class="upload-fields">
+
+                    <div class="field">
+                        <label for="document-role">
+                            Document type
+                        </label>
+
+                        <select id="document-role"
+                                name="role"
+                                required>
+
+                            <option value="invoice">
+                                Invoice
+                            </option>
+
+                            <option value="purchase_order">
+                                Purchase order
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="document-file">
+                            Source document
+                        </label>
+
+                        <input type="file"
+                               id="document-file"
+                               name="file"
+                               accept=".pdf,.png,.jpg,.jpeg"
+                               required>
+
+                        <small>
+                            PDF, PNG or JPEG. Maximum 10 MiB.
+                        </small>
+                    </div>
+
+                    <button type="submit"
+                            class="button primary"
+                            id="upload-button"
+                            data-action>
+                        Upload and process
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+        <section id="documents" class="panel">
+
+            <div class="section-heading">
+                <h2>Stored documents</h2>
+                <span id="document-count"></span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Type</th>
+                            <th>Vendor</th>
+                            <th>Grand total</th>
+                            <th>Processing status</th>
+                            <th>Revision</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="documents-body"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section id="reconciliation" class="panel">
+
+            <div class="section-heading">
+                <h2>Reconciliation results</h2>
+
+                <a class="button secondary"
+                   href="/api/v1/exports/reconciliations.csv">
+                    Export CSV
+                </a>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Invoice</th>
+                            <th>Purchase order</th>
+                            <th>Result</th>
+                            <th>Discrepancies</th>
+                            <th>Report</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reconciliations-body">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <section id="reviews" class="panel">
+
+            <div class="section-heading">
+                <h2>Manual review queue</h2>
+                <span id="review-count"></span>
+            </div>
+
+            <div id="review-list" class="review-list">
+            </div>
+
+        </section>
+
+        <section id="jobs" class="panel">
+
+            <div class="section-heading">
+                <h2>Processing jobs</h2>
+                <span id="job-count"></span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Document ID</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobs-body"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            DocRecon AI · Multimodal Document Intelligence
+        </footer>
+
+    </main>
+
+</body>
+</html>
