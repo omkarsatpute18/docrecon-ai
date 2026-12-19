@@ -537,6 +537,15 @@ function renderReviews(items) {
             "review-body"
         );
 
+        body.appendChild(
+
+    link(
+        "Open review workspace",
+        "/review?invoice_id=" +
+        encodeURIComponent(task.document_id)
+    )
+);
+
         const latest = reconciliations.find(
             (item) =>
                 item.result.invoice_id === task.document_id
