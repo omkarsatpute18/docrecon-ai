@@ -21,6 +21,15 @@ from app.api.review_actions import (
     create_review_action_router,
 )
 
+
+from app.api.evidence_routes import (
+    create_evidence_router,
+)
+
+from app.api.report_routes import (
+    create_report_router,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_DATABASE = (
@@ -111,6 +120,14 @@ def create_app(
 
     api.include_router(
         create_review_action_router(path)
+    )
+
+    api.include_router(
+        create_evidence_router(path)
+    )
+
+    api.include_router(
+        create_report_router(path)
     )
 
 
