@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Workspace | DocRecon AI</title>
+
+    <link rel="stylesheet" href="/assets/review.css">
+    <script src="/assets/review.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">DocRecon AI</a>
+    <a href="/" class="back-link">Back to Dashboard</a>
+</header>
+
+<main>
+
+    <div class="page-heading">
+        <div>
+            <h1>Review workspace</h1>
+            <p id="invoice-id"></p>
+        </div>
+
+        <button id="refresh-button">Refresh</button>
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <section class="workspace">
+
+        <article class="panel">
+
+            <h2>Source document</h2>
+
+            <div class="viewer-controls">
+
+                <select id="source-document"
+                        aria-label="Source document">
+                </select>
+
+                <input id="page-number"
+                       aria-label="Page number"
+                       type="number"
+                       min="1"
+                       max="3"
+                       value="1">
+
+                <button id="preview-button">
+                    View page
+                </button>
+
+            </div>
+
+            <p id="preview-status" role="status">
+                Select a document to preview.
+            </p>
+
+            <div class="image-viewer">
+                <img id="document-preview"
+                     alt="Scanned document evidence"
+                     hidden>
+            </div>
+
+        </article>
+
+        <article class="panel">
+
+            <h2>Reconciliation result</h2>
+
+            <p id="reconciliation-status">
+                Loading...
+            </p>
+
+            <div id="discrepancies"></div>
+
+            <h2>Extracted invoice fields</h2>
+
+            <div id="document-fields"
+                 class="field-list">
+            </div>
+
+        </article>
+
+    </section>
+
+    <section class="panel items-panel">
+
+        <h2>Extracted line items</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Description</th>
+                        <th>Quantity</th>
+                        <th>Unit price</th>
+                        <th>Discount</th>
+                        <th>Tax rate</th>
+                        <th>Line total</th>
+                        <th>Page</th>
+                    </tr>
+                </thead>
+
+                <tbody id="line-items"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
