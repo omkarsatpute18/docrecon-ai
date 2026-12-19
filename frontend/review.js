@@ -535,4 +535,8 @@ async function loadWorkspace() {
     }
 }
 
-loadWorkspace();
+document.addEventListener(
+    "DOMContentLoaded",
+    loadWorkspace,
+    { once: true }
+);

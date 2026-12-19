@@ -1,0 +1,15 @@
+{
+    "dataset_root": "data",
+    "dataset_seed": 42,
+    "split": "test",
+    "expected_documents": 20,
+    "settings": {
+        "min_ocr_confidence": 85.0,
+        "max_vision_calls": 4
+    },
+    "vision_model": "gpt-5.4-mini-2026-03-17",
+    "cost_assumptions": {
+        "input_usd_per_million": "0.75",
+        "output_usd_per_million": "4.50"
+    }
+}
