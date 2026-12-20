@@ -14,7 +14,7 @@ DocRecon AI compares scanned invoices with purchase orders and shows a reviewer 
 Monitor document processing, matched invoices,
 pending reviews and failed extraction jobs.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/Dashboard.png)
 
 ### Document Extraction
 
