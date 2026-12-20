@@ -6,6 +6,44 @@ DocRecon AI compares scanned invoices with purchase orders and shows a reviewer 
 
 [Architecture and data flow](docs/architecture.md) · [Windows setup](#windows-setup) · [Try a document pair](#try-a-document-pair) · [Evaluation](#evaluation)
 
+
+## Application Preview
+
+### Dashboard
+
+Monitor document processing, matched invoices,
+pending reviews and failed extraction jobs.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Document Extraction
+
+Extract structured invoice fields and line items
+from scanned financial documents.
+
+![Extraction](docs/screenshots/extraction.png)
+
+### Invoice Reconciliation
+
+Compare invoices against purchase orders and
+identify financial discrepancies.
+
+![Reconciliation](docs/screenshots/reconciliation.png)
+
+### Human-in-the-Loop Review
+
+Inspect page-level evidence, correct extraction
+errors and confirm genuine discrepancies.
+
+![Review Workspace](docs/screenshots/review.png)
+
+### Benchmark Performance
+
+Evaluate extraction accuracy, routing efficiency
+and reconciliation performance.
+
+![Benchmark](docs/screenshots/benchmark.png)
+
 ## Windows setup
 
 Use PowerShell in the project root. The tested environment used Python 3.13.2 and Tesseract OCR with English and orientation data. The setup script expects the Windows Python launcher (`py`) when creating a virtual environment.
