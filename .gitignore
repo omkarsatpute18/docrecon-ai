@@ -59,3 +59,10 @@ htmlcov/
 reports/*.png
 reports/*.jpg
 reports/*.jpeg
+
+# Generated reports and intermediate outputs
+/reports/*
+
+# Keep final benchmark results
+!/reports/benchmark_summary.md
+!/reports/benchmark_dashboard.html
