@@ -30,3 +30,32 @@ storage/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Private credentials
+*.pem
+*.key
+
+# Additional database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+
+# Testing and development
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary files
+*.log
+*.tmp
+
+# Generated preview images
+reports/*.png
+reports/*.jpg
+reports/*.jpeg
