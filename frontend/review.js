@@ -79,20 +79,21 @@ function clearError() {
 }
 
 
-async function showPreview(url, label) {
+
+async function showPreview(url, label, previewContext = null) {
 
     const requestId = ++previewRequest;
-
     const image = $("document-preview");
 
+    state.preview = null;
     image.hidden = true;
 
     $("preview-status").textContent = "Loading preview...";
 
+    announceReviewChange();
+
     if (previewUrl) {
-
         URL.revokeObjectURL(previewUrl);
-
         previewUrl = null;
     }
 
@@ -101,7 +102,6 @@ async function showPreview(url, label) {
         const response = await fetch(url);
 
         if (!response.ok) {
-
             throw new Error(
                 `Preview unavailable: HTTP ${response.status}`
             );
@@ -116,22 +116,43 @@ async function showPreview(url, label) {
         previewUrl = URL.createObjectURL(blob);
 
         image.src = previewUrl;
-        image.hidden = false;
+
+        await image.decode();
+
+        if (requestId !== previewRequest) {
+            return;
+        }
 
         const mode = response.headers.get(
             "X-Evidence-Mode"
         );
 
+        image.hidden = false;
+
         $("preview-status").textContent = mode
             ? `${label} | ${mode}`
             : label;
+
+        state.preview = previewContext;
+
+        announceReviewChange();
 
     } catch (error) {
 
         if (requestId === previewRequest) {
 
+            state.preview = null;
+            image.hidden = true;
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
             $("preview-status").textContent =
                 error.message;
+
+            announceReviewChange();
         }
     }
 }
